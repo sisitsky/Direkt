@@ -39,8 +39,11 @@ export default function DeductionUpload({ embedded = false, onLog } = {}) {
     // Demo accounts, menu, receivers and fleet, plus each account's donation history (for SB 1383 reports).
     (async () => {
       const donor = await staticJson("/data/donor.json");
-      const histories = await Promise.all(donor.accounts.map((a) => staticJson(a.history)));
-      setData({ ...donor, histories });
+      const [histories, samples] = await Promise.all([
+        Promise.all(donor.accounts.map((a) => staticJson(a.history))),
+        staticJson("/data/samples/index.json").then((x) => x.samples).catch(() => []),
+      ]);
+      setData({ ...donor, histories, samples });
     })().catch((e) => setLoadError(e.message));
   }, []);
 
@@ -52,6 +55,8 @@ export default function DeductionUpload({ embedded = false, onLog } = {}) {
       menu: data.menu,
       receivers: data.receivers,
       fleet: data.fleet,
+      // Keeps a multi-day file to a second or two in the browser; the pickup plan page solves longer.
+      routingTimeLimitMs: 400,
       reportAccounts: data.accounts.map((a, i) => ({ id: a.id, name: a.name, tax: a.tax, donor: a.donor, locations: a.locations, history: data.histories[i] })),
     };
   }, [data]);
@@ -75,6 +80,25 @@ export default function DeductionUpload({ embedded = false, onLog } = {}) {
     }
     return { kind: "items", parsed, analysis, error };
   }, [file, ctx]);
+
+  const openSample = async (smp, thenLog = false) => {
+    const res = await fetch(smp.path);
+    if (!res.ok) return setLoadError(`${smp.path}: HTTP ${res.status}`);
+    const text = await res.text();
+    setFilter("all");
+    setPlace("all");
+    setLogState(null);
+    setFile({ name: smp.file, text });
+    if (thenLog && onLog && ctx) {
+      const parsed = parseSurplusCsv(text, ctx);
+      setLogState("saving");
+      try {
+        setLogState({ text: await onLog(parsed.entries) });
+      } catch (e) {
+        setLogState({ error: e.message });
+      }
+    }
+  };
 
   const read = async (f) => {
     if (!f) return;
@@ -117,10 +141,31 @@ export default function DeductionUpload({ embedded = false, onLog } = {}) {
         <p className="drop-title">{file ? <>Loaded <strong>{file.name}</strong>{report ? " (SB 1383 report)" : ""}</> : "Drop a CSV or JSON file here"}</p>
         <div className="row drop-actions">
           <button className="btn btn-primary" onClick={() => input.current?.click()} disabled={!ctx}>Choose file</button>
-          <button className="btn btn-outline" onClick={() => setFile({ name: "sample.csv", text: UPLOAD_TEMPLATE_CSV })} disabled={!ctx}>Try the sample</button>
           <button className="btn btn-outline" onClick={() => downloadText("direkt-upload-template.csv", UPLOAD_TEMPLATE_CSV + "\n")}>Download template</button>
           {file && <button className="btn btn-outline" onClick={() => { setFile(null); setLogState(null); if (input.current) input.current.value = ""; }}>Clear</button>}
         </div>
+        {data?.samples?.length > 0 && (
+          <div className="samples">
+            <p className="samples-title">Demo files</p>
+            <ul>
+              {data.samples.map((smp) => (
+                <li key={smp.file} className={file?.name === smp.file ? "is-current" : undefined}>
+                  <span>
+                    <strong>{smp.label}</strong>
+                    <span className="small muted block">{smp.description} {smp.rows} rows.</span>
+                  </span>
+                  <span className="row sample-actions">
+                    <button className="btn btn-outline" onClick={() => openSample(smp)} disabled={!ctx}>Open</button>
+                    {onLog && smp.kind === "surplus" && (
+                      <button className="btn btn-primary" onClick={() => openSample(smp, true)} disabled={!ctx || logState === "saving"}>Open and log</button>
+                    )}
+                    <a className="small" href={smp.path} download={smp.file}>Download</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <input ref={input} type="file" accept=".csv,.json,text/csv,application/json" hidden onChange={(e) => read(e.target.files?.[0])} />
         <details className="small">
           <summary>File format</summary>

@@ -1851,7 +1851,7 @@ function analyzeUpload(entries, ctx) {
   const planAccounts = ctx.accounts.map((a) => ({ id: a.id, tax: a.tax, locationIds: a.locationIds }));
   const days = entriesByDate(entries).sort(([a], [b]) => a.localeCompare(b)).map(([serviceDate, list]) => {
     try {
-      return { serviceDate, plan: planDay({ entries: list, accounts: planAccounts, locations, receivers: ctx.receivers, fleet: ctx.fleet }), error: null };
+      return { serviceDate, plan: planDay({ entries: list, accounts: planAccounts, locations, receivers: ctx.receivers, fleet: ctx.fleet, routing: ctx.routingTimeLimitMs ? { timeLimitMs: ctx.routingTimeLimitMs } : void 0 }), error: null };
     } catch (e) {
       return { serviceDate, plan: null, error: e.message };
     }

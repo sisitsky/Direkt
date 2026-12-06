@@ -1,0 +1,21 @@
+location,ready_at,sku,item,category,quantity,unit,pounds,unit_price,unit_cost,safe_harbor
+Homey Kitchen,2026-12-05 21:00,HP-02,"Chicken curry, full pan",hot_prepared,3,full pan,36,140,38,no
+Homey Kitchen,2026-12-05 21:00,HP-05,Pho broth,hot_prepared,2,gallon,17,36,6.4,no
+Homey Kitchen,2026-12-05 21:00,CP-02,Boxed sandwiches,cold_prepared,18,sandwich,10.8,14,4.1,no
+Homey Kitchen,2026-12-05 21:00,PD-02,Tomatoes,produce,2,case,50,38,21,no
+Homey Kitchen,2026-12-05 21:00,BK-02,Croissants,bakery,2,each,0.3,4.75,1.05,no
+Domo,2026-12-05 21:00,HP-03,"Steamed jasmine rice, full pan",hot_prepared,2,full pan,20,48,7.5,no
+Domo,2026-12-05 21:00,CP-03,Spring rolls,cold_prepared,4,dozen,8,30,7.8,no
+Domo,2026-12-05 21:00,PR-02,Marinated tofu,protein,15,lb,15,7,2.1,no
+Jules,2026-12-05 21:00,HP-01,"Braised short rib, half pan",hot_prepared,4,half pan,24,96,31,no
+Jules,2026-12-05 21:00,HP-04,Vegetable lasagna tray,hot_prepared,3,tray,24,72,19,no
+Jules,2026-12-05 21:00,BK-01,Sourdough loaves,bakery,20,loaf,30,9,2.2,no
+Jules,2026-12-05 21:00,DA-01,Whole milk,dairy,3,gallon,25.8,8,4.3,no
+Palette Tea House,2026-12-05 21:00,CP-01,Grain salad,cold_prepared,10,quart,16,22,5.2,no
+Palette Tea House,2026-12-05 21:00,PK-02,"Kettle chips, single bags",packaged,4,case,18,45,17,no
+Palette Tea House,2026-12-05 21:00,PD-01,Mixed greens,produce,2,case,12,42,24,no
+Taku,2026-12-05 21:00,HP-02,"Chicken curry, full pan",hot_prepared,2,full pan,24,140,38,no
+Taku,2026-12-05 21:00,PD-03,Bananas,produce,1,case,40,30,18,no
+New Delhi Restaurant,2026-12-05 21:00,HP-04,Vegetable lasagna tray,hot_prepared,3,tray,24,72,19,no
+New Delhi Restaurant,2026-12-05 21:00,PD-02,Tomatoes,produce,2,case,50,38,21,no
+New Delhi Restaurant,2026-12-05 21:00,PK-01,Bottled sparkling water,packaged,2,case,44,36,14,no

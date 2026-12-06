@@ -1,0 +1,83 @@
+location,ready_at,sku,item,category,quantity,unit,pounds,unit_price,unit_cost,safe_harbor
+Homey Kitchen,2026-12-07 21:00,PD-02,Tomatoes,produce,2,case,50,38,21,no
+Homey Kitchen,2026-12-07 21:00,BK-01,Sourdough loaves,bakery,15,loaf,22.5,9,2.2,no
+Homey Kitchen,2026-12-07 21:00,HP-02,"Chicken curry, full pan",hot_prepared,2,full pan,24,140,38,no
+Homey Kitchen,2026-12-07 21:00,PD-01,Mixed greens,produce,2,case,12,42,24,no
+Inca Blu,2026-12-07 21:00,HP-05,Pho broth,hot_prepared,3,gallon,25.5,36,6.4,no
+Inca Blu,2026-12-07 21:00,PD-03,Bananas,produce,2,case,80,30,18,no
+Inca Blu,2026-12-07 21:00,HP-03,"Steamed jasmine rice, full pan",hot_prepared,3,full pan,30,48,7.5,no
+Palette Tea House,2026-12-07 21:00,CP-03,Spring rolls,cold_prepared,10,dozen,20,30,7.8,no
+Palette Tea House,2026-12-07 21:00,CP-02,Boxed sandwiches,cold_prepared,27,sandwich,16.2,14,4.1,no
+Pho Tan Hoa Inc,2026-12-07 21:00,BK-01,Sourdough loaves,bakery,14,loaf,21,9,2.2,no
+Pho Tan Hoa Inc,2026-12-07 21:00,PK-02,"Kettle chips, single bags",packaged,7,case,31.5,45,17,no
+Pho Tan Hoa Inc,2026-12-07 21:00,DA-01,Whole milk,dairy,3,gallon,25.8,8,4.3,no
+Safeway Inc #909,2026-12-07 10:00,GR-HP-01,Rotisserie chickens,hot_prepared,9,each,18.9,8.99,,yes
+Safeway Inc #909,2026-12-07 10:00,GR-FZ-02,"Frozen vegetables, 1 lb bags",frozen,2,case (24),48,59.76,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-PD-01,Bagged salads,produce,2,case (12),12,47.88,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-DA-02,"Yogurt, 32 oz tubs",dairy,3,case (6),37.8,29.94,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-PK-02,Cereal,packaged,2,case (12),26,59.88,,yes
+Inca Blu,2026-12-08 21:00,CP-03,Spring rolls,cold_prepared,15,dozen,30,30,7.8,no
+Inca Blu,2026-12-08 21:00,HP-05,Pho broth,hot_prepared,4,gallon,34,36,6.4,no
+Inca Blu,2026-12-08 21:00,DA-01,Whole milk,dairy,3,gallon,25.8,8,4.3,no
+Domo,2026-12-08 21:00,CP-03,Spring rolls,cold_prepared,11,dozen,22,30,7.8,no
+Domo,2026-12-08 21:00,DA-02,Yogurt cups,dairy,29,cup,11.6,3.5,1.1,no
+Jules,2026-12-08 21:00,PK-01,Bottled sparkling water,packaged,1,case,22,36,14,no
+Jules,2026-12-08 21:00,HP-04,Vegetable lasagna tray,hot_prepared,4,tray,32,72,19,no
+Jules,2026-12-08 21:00,DA-01,Whole milk,dairy,3,gallon,25.8,8,4.3,no
+Jules,2026-12-08 21:00,CP-03,Spring rolls,cold_prepared,8,dozen,16,30,7.8,no
+Palette Tea House,2026-12-08 21:00,BK-01,Sourdough loaves,bakery,12,loaf,18,9,2.2,no
+Palette Tea House,2026-12-08 21:00,PD-02,Tomatoes,produce,2,case,50,38,21,no
+Safeway Inc #785,2026-12-08 10:00,GR-PR-01,"Ground beef, 1 lb packs",protein,3,case (20 lb),60,119.8,,yes
+Safeway Inc #785,2026-12-08 10:00,GR-FZ-01,Frozen dinners,frozen,3,case (12),36,71.88,,yes
+Safeway Inc #785,2026-12-08 10:00,GR-FZ-02,"Frozen vegetables, 1 lb bags",frozen,3,case (24),72,59.76,,yes
+Amphawa Thai Noodle House,2026-12-09 21:00,PK-02,"Kettle chips, single bags",packaged,14,case,63,45,17,no
+Amphawa Thai Noodle House,2026-12-09 21:00,CP-02,Boxed sandwiches,cold_prepared,24,sandwich,14.4,14,4.1,no
+Amphawa Thai Noodle House,2026-12-09 21:00,HP-03,"Steamed jasmine rice, full pan",hot_prepared,3,full pan,30,48,7.5,no
+Inca Blu,2026-12-09 21:00,PK-01,Bottled sparkling water,packaged,1,case,22,36,14,no
+Inca Blu,2026-12-09 21:00,PK-02,"Kettle chips, single bags",packaged,15,case,67.5,45,17,no
+Inca Blu,2026-12-09 21:00,CP-01,Grain salad,cold_prepared,8,quart,12.8,22,5.2,no
+Domo,2026-12-09 21:00,HP-02,"Chicken curry, full pan",hot_prepared,2,full pan,24,140,38,no
+Domo,2026-12-09 21:00,CP-01,Grain salad,cold_prepared,14,quart,22.4,22,5.2,no
+Jules,2026-12-09 21:00,PR-01,Raw chicken thighs,protein,16,lb,16,9,3.4,no
+Jules,2026-12-09 21:00,HP-05,Pho broth,hot_prepared,2,gallon,17,36,6.4,no
+Palette Tea House,2026-12-09 21:00,BK-01,Sourdough loaves,bakery,9,loaf,13.5,9,2.2,no
+Palette Tea House,2026-12-09 21:00,CP-01,Grain salad,cold_prepared,9,quart,14.4,22,5.2,no
+Pho Tan Hoa Inc,2026-12-09 21:00,BK-01,Sourdough loaves,bakery,12,loaf,18,9,2.2,no
+Pho Tan Hoa Inc,2026-12-09 21:00,PR-01,Raw chicken thighs,protein,10,lb,10,9,3.4,no
+Pho Tan Hoa Inc,2026-12-09 21:00,CP-01,Grain salad,cold_prepared,13,quart,20.8,22,5.2,no
+Safeway Inc #785,2026-12-09 10:00,GR-PK-01,Canned beans,packaged,2,case (24),48,35.76,,yes
+Safeway Inc #785,2026-12-09 10:00,GR-PR-01,"Ground beef, 1 lb packs",protein,3,case (20 lb),60,119.8,,yes
+Homey Kitchen,2026-12-10 21:00,HP-01,"Braised short rib, half pan",hot_prepared,3,half pan,18,96,31,no
+Homey Kitchen,2026-12-10 21:00,PK-01,Bottled sparkling water,packaged,2,case,44,36,14,no
+Homey Kitchen,2026-12-10 21:00,PK-02,"Kettle chips, single bags",packaged,15,case,67.5,45,17,no
+Homey Kitchen,2026-12-10 21:00,HP-05,Pho broth,hot_prepared,4,gallon,34,36,6.4,no
+Amphawa Thai Noodle House,2026-12-10 21:00,HP-02,"Chicken curry, full pan",hot_prepared,4,full pan,48,140,38,no
+Amphawa Thai Noodle House,2026-12-10 21:00,CP-03,Spring rolls,cold_prepared,14,dozen,28,30,7.8,no
+Amphawa Thai Noodle House,2026-12-10 21:00,PR-02,Marinated tofu,protein,15,lb,15,7,2.1,no
+Jules,2026-12-10 21:00,PR-01,Raw chicken thighs,protein,9,lb,9,9,3.4,no
+Jules,2026-12-10 21:00,PK-02,"Kettle chips, single bags",packaged,8,case,36,45,17,no
+Jules,2026-12-10 21:00,HP-02,"Chicken curry, full pan",hot_prepared,4,full pan,48,140,38,no
+Jules,2026-12-10 21:00,CP-02,Boxed sandwiches,cold_prepared,17,sandwich,10.2,14,4.1,no
+Pho Tan Hoa Inc,2026-12-10 21:00,DA-02,Yogurt cups,dairy,27,cup,10.8,3.5,1.1,no
+Pho Tan Hoa Inc,2026-12-10 21:00,HP-03,"Steamed jasmine rice, full pan",hot_prepared,3,full pan,30,48,7.5,no
+Safeway Inc #909,2026-12-10 10:00,GR-PD-03,Apples,produce,1,case (40 lb),40,55.6,,yes
+Safeway Inc #909,2026-12-10 10:00,GR-PD-02,Bananas,produce,3,case (40 lb),120,27.6,,yes
+Domo,2026-12-11 21:00,HP-02,"Chicken curry, full pan",hot_prepared,3,full pan,36,140,38,no
+Domo,2026-12-11 21:00,PD-01,Mixed greens,produce,2,case,12,42,24,no
+Domo,2026-12-11 21:00,PD-03,Bananas,produce,3,case,120,30,18,no
+Jules,2026-12-11 21:00,PK-02,"Kettle chips, single bags",packaged,13,case,58.5,45,17,no
+Jules,2026-12-11 21:00,CP-03,Spring rolls,cold_prepared,15,dozen,30,30,7.8,no
+Jules,2026-12-11 21:00,CP-01,Grain salad,cold_prepared,13,quart,20.8,22,5.2,no
+Jules,2026-12-11 21:00,PK-01,Bottled sparkling water,packaged,2,case,44,36,14,no
+Palette Tea House,2026-12-11 21:00,DA-01,Whole milk,dairy,3,gallon,25.8,8,4.3,no
+Palette Tea House,2026-12-11 21:00,PR-01,Raw chicken thighs,protein,17,lb,17,9,3.4,no
+Palette Tea House,2026-12-11 21:00,PD-03,Bananas,produce,2,case,80,30,18,no
+Palette Tea House,2026-12-11 21:00,PK-01,Bottled sparkling water,packaged,2,case,44,36,14,no
+Pho Tan Hoa Inc,2026-12-11 21:00,PD-03,Bananas,produce,3,case,120,30,18,no
+Pho Tan Hoa Inc,2026-12-11 21:00,HP-01,"Braised short rib, half pan",hot_prepared,4,half pan,24,96,31,no
+Safeway Inc #909,2026-12-11 10:00,GR-PK-01,Canned beans,packaged,2,case (24),48,35.76,,yes
+Safeway Inc #909,2026-12-11 10:00,GR-PR-01,"Ground beef, 1 lb packs",protein,2,case (20 lb),40,119.8,,yes
+Safeway Inc #909,2026-12-11 10:00,GR-PD-03,Apples,produce,2,case (40 lb),80,55.6,,yes
+Safeway Inc #909,2026-12-11 10:00,GR-DA-01,"Milk, gallons",dairy,1,case (4 gal),34.4,23.96,,yes
+Safeway Inc #785,2026-12-11 10:00,GR-FZ-02,"Frozen vegetables, 1 lb bags",frozen,3,case (24),72,59.76,,yes
+Safeway Inc #785,2026-12-11 10:00,GR-CP-01,Deli sandwiches and wraps,cold_prepared,28,each,16.8,7.99,,yes

@@ -119,3 +119,10 @@ thead th { font-size: 0.75rem; color: var(--ink-soft); background: var(--surface
 .map-frame { margin-top: 0.5rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
 .upload-title { margin: 0; }
 .log-row { align-items: center; gap: 1rem; flex-wrap: wrap; }
+.samples { width: 100%; max-width: 52rem; text-align: left; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.samples-title { margin: 0 0 0.25rem; font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.samples ul { list-style: none; margin: 0; padding: 0; }
+.samples li { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 0.6rem 0.5rem; border-bottom: 1px dashed var(--line); border-radius: 6px; }
+.samples li.is-current { background: var(--surface-2); }
+.sample-actions { gap: 0.5rem; align-items: center; flex: none; }
+@media (max-width: 640px) { .samples li { flex-direction: column; align-items: stretch; } }

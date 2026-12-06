@@ -124,3 +124,24 @@ test("an SB 1383 report is traced back to its donation records and itemized", as
   const total = Math.round(records.reduce((s, d) => s + d.totals.deduction, 0) * 100) / 100;
   assert.equal(r.totals.deductionKept, total);
 });
+
+test("the demo upload files parse cleanly and plan every day", async () => {
+  const { buildSamples } = await import("../scripts/demo-samples.ts");
+  const g = json("data/group.json");
+  const donor = { legalName: g.name, ein: null, entityType: g.entityType, taxYear: g.taxYear, taxableIncome: g.taxableIncome, marginalRate: g.marginalRate, carryforwards: g.carryforwards, channel: "restaurant" as const };
+  const samples = buildSamples({
+    menu, restaurantLocations: accounts[0].locations, groceryLocations: accounts[1].locations,
+    history: json("data/history.json"), donor, historyLocations: accounts[0].locations,
+  });
+  assert.equal(samples.length, 4);
+  for (const s of samples.filter((x) => x.kind === "surplus")) {
+    const p = parseSurplusCsv(s.csv, { locations, menu });
+    assert.deepEqual(p.errors, [], s.file);
+    const a = analyzeUpload(p.entries, { accounts, receivers, fleet, routingTimeLimitMs: 200 });
+    assert.ok(a.days.every((d) => !d.error), s.file);
+    assert.ok(a.totals.deductionKept > 0, s.file);
+  }
+  const tonight = analyzeUpload(parseSurplusCsv(samples[0].csv, { locations, menu }).entries, { accounts, receivers, fleet, routingTimeLimitMs: 200 });
+  assert.ok(tonight.lines.some((l) => l.status === "held_back"));
+  assert.ok(tonight.lines.some((l) => l.status === "composted"));
+});

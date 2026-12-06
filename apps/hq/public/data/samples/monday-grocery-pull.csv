@@ -1,0 +1,14 @@
+location,ready_at,sku,item,category,quantity,unit,pounds,unit_price,unit_cost,safe_harbor
+Safeway Inc #909,2026-12-07 10:00,GR-PD-02,Bananas,produce,4,case (40 lb),160,27.6,,yes
+Safeway Inc #909,2026-12-07 10:00,GR-BK-01,Sliced bread,bakery,30,loaf,45,4.49,,yes
+Safeway Inc #909,2026-12-07 10:00,GR-DA-01,"Milk, gallons",dairy,3,case (4 gal),103.2,23.96,,yes
+Safeway Inc #909,2026-12-07 10:00,GR-HP-01,Rotisserie chickens,hot_prepared,12,each,25.2,8.99,,yes
+Safeway Inc #909,2026-12-07 10:00,GR-FZ-01,Frozen dinners,frozen,2,case (12),24,71.88,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-PD-03,Apples,produce,3,case (40 lb),120,55.6,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-PK-01,Canned beans,packaged,4,case (24),96,35.76,,yes
+Safeway Inc #785,2026-12-07 10:00,GR-CP-01,Deli sandwiches and wraps,cold_prepared,15,each,9,7.99,,yes
+Berti Produce San Francisco,2026-12-07 10:00,GR-PD-01,Bagged salads,produce,6,case (12),36,47.88,26.4,no
+Berti Produce San Francisco,2026-12-07 10:00,GR-PD-02,Bananas,produce,8,case (40 lb),320,27.6,16.8,no
+Restaurant Depot,2026-12-07 10:00,GR-PR-01,"Ground beef, 1 lb packs",protein,2,case (20 lb),40,119.8,74,no
+Restaurant Depot,2026-12-07 10:00,GR-PK-02,Cereal,packaged,3,case (12),39,59.88,33.6,no
+Restaurant Depot,2026-12-07 10:00,GR-FZ-02,"Frozen vegetables, 1 lb bags",frozen,2,case (24),48,59.76,31.2,no

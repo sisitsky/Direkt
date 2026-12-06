@@ -393,7 +393,10 @@ export interface UploadAnalysis {
  * Runs the deduction engine on every item, then matching and routing for each service date.
  * The 15% cap counts the account's year-to-date deductions plus everything in the file.
  */
-export function analyzeUpload(entries: SurplusEntry[], ctx: { accounts: UploadAccount[]; receivers: Receiver[]; fleet: Vehicle[] }): UploadAnalysis {
+export function analyzeUpload(
+  entries: SurplusEntry[],
+  ctx: { accounts: UploadAccount[]; receivers: Receiver[]; fleet: Vehicle[]; routingTimeLimitMs?: number },
+): UploadAnalysis {
   const accountOf = (locationId: string) => ctx.accounts.find((a) => a.locationIds.includes(locationId));
   const locations = ctx.accounts.flatMap((a) => a.locations);
   const locById = new Map(locations.map((l) => [l.id, l]));
@@ -403,7 +406,7 @@ export function analyzeUpload(entries: SurplusEntry[], ctx: { accounts: UploadAc
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([serviceDate, list]) => {
       try {
-        return { serviceDate, plan: planDay({ entries: list, accounts: planAccounts, locations, receivers: ctx.receivers, fleet: ctx.fleet }), error: null };
+        return { serviceDate, plan: planDay({ entries: list, accounts: planAccounts, locations, receivers: ctx.receivers, fleet: ctx.fleet, routing: ctx.routingTimeLimitMs ? { timeLimitMs: ctx.routingTimeLimitMs } : undefined }), error: null };
       } catch (e) {
         return { serviceDate, plan: null, error: (e as Error).message };
       }

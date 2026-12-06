@@ -15,6 +15,7 @@ import { haversineMatrix } from "../lib/osrm.ts";
 import { routingCoords, solveRoutes } from "../lib/routing.ts";
 import { buildDispatchView } from "../lib/dispatch.ts";
 import type { Restaurant, RoutingInput } from "../lib/types.ts";
+import { buildSamples } from "./demo-samples.ts";
 
 const root = new URL("../", import.meta.url);
 const at = (p: string) => new URL(p, root);
@@ -154,3 +155,21 @@ for (const a of accounts) {
 console.log(`HQ: ${slim.length} restaurants, ${receivers.length} receivers + ${candidates.length} candidates, ${tonight.routes.length} routes tonight`);
 console.log(`CFO snapshot: next 12 months p50 $${Math.round(snapshot.total.p50).toLocaleString()}`);
 console.log("Client: demo night with", input.jobs.length, "batches and", input.vehicles.length, "vehicles; donor screens for", accounts.length, "accounts");
+
+// ---- demo upload files (Log surplus page, HQ Deduction engine) ----
+const samples = buildSamples({
+  menu,
+  restaurantLocations: accounts[0].locs,
+  groceryLocations: accounts[1].locs,
+  history: accounts[0].history,
+  donor: accounts[0].donor,
+  historyLocations: accounts[0].locations,
+});
+for (const app of ["client", "hq"]) {
+  for (const smp of samples) await write(`apps/${app}/public/data/samples/${smp.file}`, smp.csv);
+  await write(`apps/${app}/public/data/samples/index.json`, {
+    note: "Demo files. Locations are real DataSF businesses in made-up accounts; quantities are synthetic.",
+    samples: samples.map(({ csv: _csv, ...rest }) => ({ ...rest, path: `/data/samples/${rest.file}` })),
+  });
+}
+console.log("Samples:", samples.map((x) => `${x.file} (${x.rows} rows)`).join(", "));
