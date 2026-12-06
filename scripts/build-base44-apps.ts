@@ -145,7 +145,11 @@ const donorData = {
 await write("apps/client/public/data/donor.json", donorData);
 // HQ's Upload page needs the same accounts, locations, menu, receivers and fleet.
 await write("apps/hq/public/data/donor.json", donorData);
-for (const a of accounts) await write(`apps/client/public/data/history${a.suffix || "-restaurant"}.json`, a.history);
+for (const a of accounts) {
+  // donor.json points at these; HQ's upload reads them for SB 1383 reports, the client's records screens too.
+  await write(`apps/client/public/data/history${a.suffix || "-restaurant"}.json`, a.history);
+  await write(`apps/hq/public/data/history${a.suffix || "-restaurant"}.json`, a.history);
+}
 
 console.log(`HQ: ${slim.length} restaurants, ${receivers.length} receivers + ${candidates.length} candidates, ${tonight.routes.length} routes tonight`);
 console.log(`CFO snapshot: next 12 months p50 $${Math.round(snapshot.total.p50).toLocaleString()}`);

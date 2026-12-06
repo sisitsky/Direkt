@@ -120,3 +120,7 @@ details summary { cursor: pointer; font-weight: 600; }
 .mono { font-family: ui-monospace, Menlo, monospace; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .site-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px)); color: var(--ink-soft); font-size: 0.875rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+
+/* Upload on the Log surplus page: full width above the form and ticket */
+.donor-upload { grid-column: 1 / -1; }
+.donor-upload .upload > * + * { margin-top: 0.875rem; }

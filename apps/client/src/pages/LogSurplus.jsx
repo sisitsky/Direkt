@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES, DEDUCTION_DISCLAIMER, preparedFoodHold, serviceDateOf, summarizeEntry } from "@/lib/direkt-web";
 import { StorageNote, accountOf, lb, money, saveEntry, useDonorData, useEntries } from "@/lib/donor";
+import DeductionUpload from "@/components/DeductionUpload";
 
 const newId = () => Math.random().toString(36).slice(2, 10);
 const round1 = (n) => Math.round(n * 10) / 10;
@@ -112,8 +113,30 @@ export default function LogSurplus() {
 
   const categories = Object.keys(CATEGORIES).filter((c) => menu.some((m) => m.category === c));
 
+  // Entries from an uploaded file get fresh ids (the parser numbers them up1, up2… per file).
+  const logUploaded = async (list) => {
+    const now = new Date().toISOString();
+    const dates = new Set();
+    let pounds = 0;
+    for (const e of list) {
+      const id = newId();
+      await saveEntry({ ...e, id, createdAt: now, items: e.items.map((it) => ({ ...it, id: newId() })) });
+      dates.add(serviceDateOf(e));
+      pounds += e.items.reduce((t, it) => t + it.pounds, 0);
+    }
+    const first = [...dates].sort()[0];
+    return (
+      <>
+        Logged {list.length} donation{list.length === 1 ? "" : "s"}, {lb(pounds)}. <a href={`#/plan?date=${first}`}>See the pickup plan</a>
+      </>
+    );
+  };
+
   return (
     <main className="page donor">
+      <section className="donor-upload">
+        <DeductionUpload embedded onLog={logUploaded} />
+      </section>
       <div className="donor-main">
         <h1>Log surplus</h1>
         <p className="lede">Log what&rsquo;s left after close or the morning pull. Direkt works out the deduction for each item and finds it a home.</p>
